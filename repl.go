@@ -5,14 +5,14 @@ import (
 	"fmt"
 	"os"
 	"strings"
+	"time"
+
+	"github.com/VladimirLi/pokedexcli/internal/pokeapi"
 )
 
 func startRepl() {
 	supportedCommands := getCommands()
-	conf := config{
-		nextUrl:     "https://pokeapi.co/api/v2/location-area/?limit=20&offset=0",
-		previousUrl: "https://pokeapi.co/api/v2/location-area/?limit=20&offset=-20",
-	}
+	conf := config{pokeApiClient: pokeapi.NewClient(5 * time.Second)}
 	scanner := bufio.NewScanner(os.Stdin)
 
 	for {
@@ -43,8 +43,9 @@ func cleanInput(text string) []string {
 }
 
 type config struct {
-	nextUrl     string
-	previousUrl string
+	nextUrl       *string
+	previousUrl   *string
+	pokeApiClient pokeapi.Client
 }
 
 type cliCommand struct {
