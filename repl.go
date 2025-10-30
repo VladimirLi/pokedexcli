@@ -9,6 +9,10 @@ import (
 
 func startRepl() {
 	supportedCommands := getCommands()
+	conf := config{
+		nextUrl:     "https://pokeapi.co/api/v2/location-area/?limit=20&offset=0",
+		previousUrl: "https://pokeapi.co/api/v2/location-area/?limit=20&offset=-20",
+	}
 	scanner := bufio.NewScanner(os.Stdin)
 
 	for {
@@ -25,7 +29,7 @@ func startRepl() {
 			fmt.Println("Unknown command")
 			continue
 		}
-		err := cmd.callback()
+		err := cmd.callback(&conf)
 		if err != nil {
 			fmt.Println(err)
 		}
@@ -38,10 +42,15 @@ func cleanInput(text string) []string {
 	return res
 }
 
+type config struct {
+	nextUrl     string
+	previousUrl string
+}
+
 type cliCommand struct {
 	name        string
 	description string
-	callback    func() error
+	callback    func(conf *config) error
 }
 
 func getCommands() map[string]cliCommand {
@@ -55,6 +64,16 @@ func getCommands() map[string]cliCommand {
 			name:        "help",
 			description: "Displays a help message",
 			callback:    commandHelp,
+		},
+		"map": {
+			name:        "map",
+			description: "Display next 20 locations",
+			callback:    commandMap,
+		},
+		"mapb": {
+			name:        "mapb",
+			description: "Display previous 20 locations",
+			callback:    commandMapb,
 		},
 	}
 }
