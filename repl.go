@@ -29,7 +29,12 @@ func startRepl() {
 			fmt.Println("Unknown command")
 			continue
 		}
-		err := cmd.callback(&conf)
+		arg := ""
+		if len(cleanedInput) > 1 {
+			arg = cleanedInput[1]
+		}
+
+		err := cmd.callback(&conf, arg)
 		if err != nil {
 			fmt.Println(err)
 		}
@@ -51,7 +56,7 @@ type config struct {
 type cliCommand struct {
 	name        string
 	description string
-	callback    func(conf *config) error
+	callback    func(conf *config, arg string) error
 }
 
 func getCommands() map[string]cliCommand {
@@ -75,6 +80,11 @@ func getCommands() map[string]cliCommand {
 			name:        "mapb",
 			description: "Display previous 20 locations",
 			callback:    commandMapb,
+		},
+		"explore": {
+			name:        "explore",
+			description: "Display list of pokemons in area",
+			callback:    commandExplore,
 		},
 	}
 }

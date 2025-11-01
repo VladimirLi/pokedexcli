@@ -1,40 +1,31 @@
 package pokeapi
 
 import (
-	"encoding/json"
 	"errors"
 	"io"
 	"net/http"
 )
 
-func (c *Client) getCached(url string) (RespLocations, error) {
+func (c *Client) getCached(url string) ([]byte, error) {
 	data, ok := c.cache.Get(url)
 	if ok {
-		return bytesToRespLocations(data)
+		return data, nil
 	}
 
 	req, err := http.Get(url)
 	if err != nil {
-		return RespLocations{}, err
+		return nil, err
 	}
 
 	defer req.Body.Close()
 	if req.StatusCode != 200 {
-		return RespLocations{}, errors.New("request failed")
+		return nil, errors.New("request failed")
 	}
 
 	data, err = io.ReadAll(req.Body)
 	if err != nil {
-		return RespLocations{}, err
+		return nil, err
 	}
 	c.cache.Add(url, data)
-	return bytesToRespLocations(data)
-}
-
-func bytesToRespLocations(data []byte) (RespLocations, error) {
-	var response RespLocations
-	if err := json.Unmarshal(data, &response); err != nil {
-		return RespLocations{}, err
-	}
-	return response, nil
+	return data, nil
 }

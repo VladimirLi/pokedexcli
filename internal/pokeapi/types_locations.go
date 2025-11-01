@@ -1,6 +1,6 @@
 package pokeapi
 
-type RespLocations struct {
+type LocationsResponse struct {
 	Next     string `json:"next"`
 	Previous string `json:"previous"`
 	Results  []struct {
