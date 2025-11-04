@@ -20,6 +20,7 @@ func commandCatch(conf *config, pokemonName string) error {
 		return nil
 	}
 	fmt.Printf("%s was caught!\n", pokemonName)
+	fmt.Println("You may now inspect it with the inspect command.")
 	conf.pokedex[pokemonName] = pokemon
 	return nil
 }
