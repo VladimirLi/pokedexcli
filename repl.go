@@ -13,7 +13,7 @@ import (
 func startRepl() {
 	supportedCommands := getCommands()
 	conf := config{pokeApiClient: pokeapi.NewClient(5 * time.Second),
-		pokedex: map[string]Pokemon{}}
+		pokedex: map[string]pokeapi.Pokemon{}}
 	scanner := bufio.NewScanner(os.Stdin)
 
 	for {
@@ -48,15 +48,11 @@ func cleanInput(text string) []string {
 	return res
 }
 
-type Pokemon struct {
-	Name string
-}
-
 type config struct {
 	nextUrl       *string
 	previousUrl   *string
 	pokeApiClient pokeapi.Client
-	pokedex       map[string]Pokemon
+	pokedex       map[string]pokeapi.Pokemon
 }
 
 type cliCommand struct {
